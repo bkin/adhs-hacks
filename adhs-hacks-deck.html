@@ -11,128 +11,144 @@
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {}
-      }
-    }
-  </script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #09090b; }
-    @keyframes slideInDown {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+
+    @keyframes deckIntro {
+      0%   { opacity: 0; transform: translateY(80px) rotate(-6deg) scale(0.85); }
+      60%  { opacity: 1; transform: translateY(-8px) rotate(1deg) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
     }
-    @keyframes slideInUp {
-      from { opacity: 0; transform: translateY(-20px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+    /* ── Out animations ───────────────────────────────── */
+    @keyframes outLeft    { from{opacity:1;transform:translateX(0) rotate(0deg) scale(1);}         to{opacity:0;transform:translateX(-115%) rotate(-12deg) scale(0.9);} }
+    @keyframes outRight   { from{opacity:1;transform:translateX(0) rotate(0deg) scale(1);}         to{opacity:0;transform:translateX(115%)  rotate(12deg)  scale(0.9);} }
+    @keyframes outUp      { from{opacity:1;transform:translateY(0) rotate(0deg) scale(1);}         to{opacity:0;transform:translateY(-110%) rotate(-5deg)  scale(0.88);} }
+    @keyframes outDown    { from{opacity:1;transform:translateY(0) rotate(0deg) scale(1);}         to{opacity:0;transform:translateY(110%)  rotate(5deg)   scale(0.88);} }
+    @keyframes outSpin    { from{opacity:1;transform:rotate(0deg) scale(1);}                       to{opacity:0;transform:rotate(18deg) scale(0.7) translateY(-30px);} }
+    @keyframes outFade    { from{opacity:1;transform:scale(1);}                                    to{opacity:0;transform:scale(0.82) rotate(-3deg);} }
+
+    /* ── In animations ────────────────────────────────── */
+    @keyframes inLeft     { from{opacity:0;transform:translateX(115%)  rotate(10deg)  scale(0.9);} to{opacity:1;transform:translateX(0) rotate(0) scale(1);} }
+    @keyframes inRight    { from{opacity:0;transform:translateX(-115%) rotate(-10deg) scale(0.9);} to{opacity:1;transform:translateX(0) rotate(0) scale(1);} }
+    @keyframes inUp       { from{opacity:0;transform:translateY(110%)  rotate(5deg)   scale(0.9);} to{opacity:1;transform:translateY(0) rotate(0) scale(1);} }
+    @keyframes inDown     { from{opacity:0;transform:translateY(-110%) rotate(-5deg)  scale(0.9);} to{opacity:1;transform:translateY(0) rotate(0) scale(1);} }
+    @keyframes inSpin     { from{opacity:0;transform:rotate(-15deg) scale(0.75) translateY(20px);}  to{opacity:1;transform:rotate(0) scale(1) translateY(0);} }
+    @keyframes inPop      { from{opacity:0;transform:scale(0.7) rotate(6deg);}                     to{opacity:1;transform:scale(1) rotate(0);} }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .slide-in-down { animation: slideInDown 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .slide-in-up   { animation: slideInUp   0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes trophyPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.4) rotate(-8deg); }
+      70%  { transform: scale(0.95) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes starPop {
+      0%   { opacity: 1; transform: translate(var(--x0), var(--y0)) scale(1); }
+      100% { opacity: 0; transform: translate(var(--x1), var(--y1)) scale(0); }
+    }
+
+    .anim-intro    { animation: deckIntro 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-0    { animation: outLeft  0.28s cubic-bezier(0.55,0,1,0.45) both; }
+    .anim-out-1    { animation: outRight 0.28s cubic-bezier(0.55,0,1,0.45) both; }
+    .anim-out-2    { animation: outUp    0.28s cubic-bezier(0.55,0,1,0.45) both; }
+    .anim-out-3    { animation: outDown  0.28s cubic-bezier(0.55,0,1,0.45) both; }
+    .anim-out-4    { animation: outSpin  0.3s  cubic-bezier(0.55,0,1,0.45) both; }
+    .anim-out-5    { animation: outFade  0.25s ease both; }
+    .anim-in-0     { animation: inLeft   0.38s cubic-bezier(0.22,1,0.36,1) both; }
+    .anim-in-1     { animation: inRight  0.38s cubic-bezier(0.22,1,0.36,1) both; }
+    .anim-in-2     { animation: inUp     0.38s cubic-bezier(0.22,1,0.36,1) both; }
+    .anim-in-3     { animation: inDown   0.38s cubic-bezier(0.22,1,0.36,1) both; }
+    .anim-in-4     { animation: inSpin   0.4s  cubic-bezier(0.22,1,0.36,1) both; }
+    .anim-in-5     { animation: inPop    0.38s cubic-bezier(0.22,1,0.36,1) both; }
+    .anim-fadein   { animation: fadeIn 0.3s ease both; }
+    .trophy-pop      { animation: trophyPop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
 <body>
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useRef, useEffect } = React;
+    const { useState, useRef, useEffect, useCallback } = React;
 
     const cards = [
-      { n: 1, tag: "Start", title: `Kurz vorab.`,
+      { tag: "Start", title: `Kurz vorab.`,
         body: `Dein Gehirn braucht andere Starts als die meisten — und dafür gibt es Tricks. Was bei anderen automatisch läuft (sich erinnern, anfangen, dranbleiben), brauchst du als Strategie.\n\nDie Tipps hier sind kleine Tricks, um dein Gehirn auszutricksen. Nicht „mehr Disziplin" — sondern cleveres Drumherum-Bauen.\n\nEine Karte pro Tag reicht. Was nicht passt, wirf weg. Was hilft, behalte.`,
         mission: `Denk an eine Sache, bei der Anfangen bei dir hakt. Nur eine. Kommt gleich dran.` },
 
-      { n: 2, tag: "Gedächtnis", title: `Dein zweites Gehirn.`,
+      { tag: "Gedächtnis", title: `Dein zweites Gehirn.`,
         body: `Dein Kopf vergisst. Die App nicht.\n\nLösung: To-Do-App. Egal welche (Todoist, Microsoft To Do, Erinnerungen). Hauptsache EINE.\n\nAlles rein: Hausaufgaben, Sportsachen für Mittwoch, Buch zurückgeben, Geburtstag von einem Freund, Mama wegen Klassenfahrt fragen.\n\nDer Trick: Statt 20 Sachen zu merken, merkst du dir nur EINE — in die App schauen.`,
         mission: `Leg die App auf den Startbildschirm — direkt neben WhatsApp.` },
 
-      { n: 3, tag: "Energie", title: `Volt.`,
+      { tag: "Energie", title: `Volt.`,
         body: `Du hast nicht den ganzen Tag gleich viel Power. Stell dir Energie wie Stromspannung vor: Manche Geräte brauchen mindestens 12 Volt — sonst gehen sie GAR nicht an.\n\n1. Hoch (nur morgens): Sachen, die du hasst. Geschichte, peinliche Nachricht beantworten, schweres Referat anfangen.\n\n2. Mittel (Vormittag–Nachmittag): Lernen, kreativ arbeiten, lesen.\n\n3. Niedrig (Abend): Zimmer aufräumen, Kleinkram.\n\nStandard-Fehler: Das Schlimmste für später aufheben. Aber später hast du keinen Saft mehr.`,
         mission: `Morgen früh: zuerst die nervigste Sache. Erst dann Handy.` },
 
-      { n: 4, tag: "Aufschieben 1/3", title: `Wenn du nicht kannst.`,
+      { tag: "Aufschieben 1/3", title: `Wenn du nicht kannst.`,
         body: `Es gibt drei Sorten Aufschieben — jede braucht einen anderen Trick. Hier die erste:\n\nADHS-Aufschieben: Du WILLST die Sache machen. Du weißt, was zu tun ist. Aber dein Kopf ist überall — nur nicht bei der Aufgabe.\n\nLösung — Ablenkungen weg:\nDas Handy auf dem Tisch ist wie ein offenes Tütchen Chips neben dir: du musst gar nicht wollen — es passiert trotzdem. Anderes Zimmer heißt: aus dem Sichtfeld, aus dem Kopf.\n→ Schreibtisch leer. Nur das, was du brauchst.\n→ EIN Tab im Browser, nicht zwölf.\n\nDu brauchst weniger „Disziplin" und mehr Schutz vor Ablenkungen.`,
         mission: `Probier's heute einmal aus: Handy in ein anderes Zimmer, bevor du anfängst. Nur einmal. Schau, ob's einen Unterschied macht.` },
 
-      { n: 5, tag: "Aufschieben 2/3", title: `Wenn du nicht willst.`,
+      { tag: "Aufschieben 2/3", title: `Wenn du nicht willst.`,
         body: `Sorte 2: Du weißt, dass du es machen MUSST. Aber allein der Gedanke macht dir Sorge. (Lehrerin schreiben, etwas Peinliches zugeben, Einladung absagen.)\n\nDu schiebst nicht, weil du faul bist — du schiebst, weil's sich blöd anfühlt.\n\nLösung:\nSag dir innerlich: „Ja, das fühlt sich gerade mies an. Ich mach's trotzdem." Dann erste winzige Handlung: App öffnen, Dokument aufmachen, Betreffzeile tippen — fertig für jetzt.\n→ Hol jemand dazu, der einfach danebensitzt, wenn du auf „Senden" drückst.\n→ Erinnerung: Nach dem Drücken ist die Sorge sofort kleiner. Vorher dauert sie die ganze Woche.`,
         mission: `Eine Sache, die du aus Sorge schiebst: Mach sie heute. Du musst dich nicht gut fühlen, um anzufangen. Du musst nur anfangen.` },
 
-      { n: 6, tag: "Aufschieben 3/3", title: `Wenn du nicht weißt.`,
+      { tag: "Aufschieben 3/3", title: `Wenn du nicht weißt.`,
         body: `Sorte 3 ist die fieseste: Du weißt nicht mal WAS. Zu viele Optionen, zu viele Wenn-Danns.\n\n(Welches Referatsthema? Welches Geschenk? Welche Antwort schreiben?)\n\nIm Kopf drehst du dich im Kreis. Kein Mensch kann drei Optionen gleichzeitig im Kopf drehen — der Kopf ist dafür schlicht nicht gebaut.\n\nLösung:\n→ Schreib es auf. Papier oder Notiz-App, egal. Auf dem Bildschirm/Papier wird das Riesen-Ding ein normales Ding zum Sortieren.\n→ Irgendetwas raus aus dem Kopf — eine Sprachnotiz, ein Kritzelbild, eine Nachricht an jemanden. Hauptsache außerhalb.\n→ Frag jemand. Schon die Frage zwingt dich, das Problem zu sortieren — egal was die Antwort ist.`,
         mission: `Bei der nächsten „Ich weiß nicht was"-Lähmung: 5 Min, Stift, Papier. Raus aus dem Kopf.` },
 
-      { n: 7, tag: "Trick", title: `Der Flaschen-Effekt.`,
+      { tag: "Trick", title: `Der Flaschen-Effekt.`,
         body: `Kennst du das? Du gehst aus deinem Zimmer und denkst: „Ich nehm die leeren Flaschen mit in die Küche." Drei Schritte später bist du in der Küche — ohne Flaschen. Zurück ins Zimmer. „Ach ja, die Flaschen!" Mitnehmen vergessen. Den ganzen Tag.\n\nDas ist nicht Vergesslichkeit, sondern wie ADHS funktioniert: zwischen Gedanke und Handlung passiert ZU VIEL, das den Gedanken überschreibt.\n\nTrick: Wenn dir was einfällt („Freund zurückschreiben", „Song-Name merken", „Clip suchen den du zeigen wolltest"), mach es nicht sofort. Schreib es ZUERST in die App. DANN versuchen, es zu erledigen.\n\nWenn du dich verzettelst — egal. Es steht in der Liste. Du verlierst es nicht mehr.`,
         mission: `Versuch das heute: Jeden „Ich muss noch X"-Gedanken sofort in die App tippen — bevor du ihn umsetzt.` },
 
-      { n: 8, tag: "Timer", title: `Der 25-Minuten-Trick.`,
+      { tag: "Timer", title: `Der 25-Minuten-Trick.`,
         body: `Pomodoro: Timer auf 25 Min. In der Zeit nur EINE Sache. Danach 5 Min Pause.\n\nKlingt simpel. Funktioniert weil:\n\nAnfangen ist das Schwerste. Deshalb: nicht „Hausaufgaben fertig" — nur 25 Minuten. Mehr nicht.\n\nAUFHÖREN ist auch schwer. Wenn du im Hyperfokus bist, vergisst du den Rest des Tages. Timer beendet das.\n\nBei lästigen Mini-Aufgaben (5 Nachrichten, Tasche packen): 25 Minuten durchbeißen — danach ist es weg. Meist bist du nach 10 Min durch.`,
         mission: `Heute eine Sache, die du seit Tagen aufschiebst — Timer auf 25, los.` },
 
-      { n: 9, tag: "Umfeld", title: `Schreibtisch leer = Kopf frei.`,
+      { tag: "Umfeld", title: `Schreibtisch leer = Kopf frei.`,
         body: `Controller auf dem Tisch = Gehirn denkt an Zocken. Matheheft auf dem Tisch = Gehirn bleibt beim Thema. Was du siehst, denkst du.\n\nRegel: Was du sehen willst, gehört in dein Sichtfeld. Was du vergessen willst, weg davon.\n\nBeim Lernen: Nur Schulkram auf dem Tisch. Handy in eine andere Schublade. Snacks weg. Spielzeug weg.\n\nTisch räumen ist Teil der Aufgabe. Ein leerer Tisch ist ein klarer Kopf.`,
         mission: `Versuch's gerade: Alles vom Tisch, was nicht zum Lernen gehört. Du weißt selbst, was das ist.` },
 
-      { n: 10, tag: "Handy", title: `Stumm = halb gewonnen.`,
+      { tag: "Handy", title: `Stumm = halb gewonnen.`,
         body: `Push-Benachrichtigungen sind Gift fürs ADHS-Gehirn. Jede vibriert deinen Fokus weg.\n\n❌ Reinplatzen: Handy plingt → du schaust → 30 Min später bist du auf TikTok.\n\n✅ Selber Schauen: Notifications aus. Du checkst dein Handy bewusst, z.B. um 16:00, 18:00, 20:00. Fertig.\n\nKlingt extrem? Probier eine Woche. Feste Zeiten klingen nach Stundenplan — aber dein Gehirn kann nicht gut selbst entscheiden, wann „jetzt gerade" wichtig ist. Ein fixer Plan hilft mehr als ein guter Vorsatz.\n\nAusnahmen: Anrufe von Eltern, vielleicht ein Chat. Tipp: Sag deiner Gruppe einmal: „Ich check erst um 16 Uhr." Dann weiß jeder Bescheid — niemand denkt, du ignorierst sie.`,
         mission: `Geh in die Einstellungen. Notifications aus für ALLE Apps außer Eltern.` },
 
-      { n: 11, tag: "Trick", title: `Andere Baustelle.`,
+      { tag: "Trick", title: `Andere Baustelle.`,
         body: `Wenn dir was Angst macht, hol es in deine Welt.\n\nBeispiel: Du musst eine Mail an die Lehrerin schreiben. Allein die Mail-App zu öffnen fühlt sich eklig an.\n\nTrick: Schreib die Mail NICHT in der Mail-App. Schreib sie in deinen Notizen, in WhatsApp an dich selbst, oder in Word. Da fühlst du dich sicher. Wenn der Text fertig ist — kopieren, einfügen, senden.\n\nGleicher Trick für Online-Formulare: Erst auf Papier oder in Notizen ausfüllen, dann übertragen.\n\nGleiche Aufgabe — andere Baustelle.`,
         mission: `Nächstes Mal, wenn du irgendetwas schreiben sollst und es sich falsch anfühlt — einfach woanders anfangen.` },
 
-      { n: 12, tag: "Buddy", title: `Body Doubling.`,
+      { tag: "Buddy", title: `Body Doubling.`,
         body: `Wenn du allein nicht anfängst — sei nicht allein.\n\nSetz dich neben jemanden, der was tut. Mama am Laptop, Papa beim Lesen, Geschwister bei Hausaufgaben, Freund beim Lernen.\n\nDer Trick funktioniert auch ohne Reden. Allein die Anwesenheit macht's leichter, dranzubleiben. Heißt „Body Doubling" und ist erstaunlich wirksam.\n\nVariante für allein zu Hause: Discord oder FaceTime mit Freund:in offen lassen, beide schweigen, beide arbeiten. Klingt seltsam — aber auf TikTok machen's gerade Tausende als „study with me", und es gibt sogar Studien dazu.`,
         mission: `Nächste zähe Aufgabe: Setz dich einfach dahin, wo gerade jemand ist. Kein Erklären nötig.` },
 
-      { n: 13, tag: "Reihenfolge", title: `Welche Aufgabe zuerst?`,
+      { tag: "Reihenfolge", title: `Welche Aufgabe zuerst?`,
         body: `Hast du 6 Sachen vor dir, ist die Reihenfolge wichtig.\n\nStandard-Falle: Das Wichtigste ist meistens das Größte. Ergebnis: du fängst gar nicht an, der Tag ist im Eimer.\n\nBesser: Nimm die KÜRZESTE Aufgabe zuerst. (5-Min-Nachricht, kurze HA, schneller Anruf.) Weg damit — nächste.\n\nZwei Ausnahmen:\n– Seit Tagen aufgeschoben → das zuerst.\n– Schon im Flow → bleib da.`,
         mission: `Vor jeder Lernsession: 30 Sek schauen — was geht in unter 5 Min weg?` },
 
-      { n: 14, tag: "Projekte", title: `Bleib in Kontakt.`,
+      { tag: "Projekte", title: `Bleib in Kontakt.`,
         body: `Klassiker: Du fängst was an (Buch, Bastelprojekt, Videoschnitt). Erste Tage läuft es. Dann kommen andere Sachen, du verlierst es aus den Augen, drei Wochen später denkst du „achja, das wollte ich ja". Kalt.\n\nLösung: KURZER Kontakt jeden Tag. Nicht „dran arbeiten" — nur ANSCHAUEN. 5 Minuten reichen.\n\nDatei aufmachen, kurz lesen, was da ist. Vielleicht eine Sache notieren. Das war's.\n\nWirkung: Das Projekt bleibt warm. Wenn du dann mal 30 Min hast, weißt du, wo du stehst — keine Anlaufzeit.\n\nProjekte sterben nicht durch Faulheit. Sie sterben durch Vergessen.`,
         mission: `Richte dir einen festen Reminder ein — Uhrzeit, Name des Projekts, fertig.` },
 
-      { n: 15, tag: "Fallen", title: `Was wirft dich aus der Spur?`,
+      { tag: "Fallen", title: `Was wirft dich aus der Spur?`,
         body: `Manche Dinge lassen dich danach NICHTS mehr machen. Bei jedem ADHSler andere — du musst deine eigenen finden.\n\nBeispiele:\nEin blödes Gespräch in der Pause → du kommst nach Hause, kannst dich auf nichts konzentrieren, weißt nicht mal warum.\nMusik beim Hausaufgaben anfangen → du tanzt, Aufgabe vergessen.\nEine Folge Serie „nebenbei" → eskaliert immer.\n(Dann gerne auch: eine Runde Zocken am Vormittag → 4 Stunden weg.)\n\nWenn du deinen Trigger kennst: Auf den Abend schieben. Oder an Schultagen ganz cutten.\n\nTrick: Stell dir eine Frage, bevor du einschläfst: Wann hat's heute nicht mehr funktioniert — und was war davor? 30 Sekunden, Notizen-App.`,
         mission: `Heute Abend: Wann hat's nicht mehr funktioniert — und was war davor?` },
 
-      { n: 16, tag: "Notfall", title: `Wenn EINE Sache alles blockiert.`,
+      { tag: "Notfall", title: `Wenn EINE Sache alles blockiert.`,
         body: `Kennst du das? Eine doofe Aufgabe (Geschichts-HA, peinliche Nachricht, Einladung absagen) lähmt deinen ganzen Tag. Du machst nichts anderes — aber DAS auch nicht. Du sitzt rum und fühlst dich schlecht.\n\nDas ist „Thrashing": EIN blockiertes Ding blockiert ALLES.\n\nLösung: Boxe es ein. Sag dir: „Ich gebe dieser Sache heute 20 Minuten." Stell den Timer.\n\nIn den 20 Min: Versuch's. Schaffst's nicht? Egal. Frag um Hilfe? Auch okay. 20 Minuten draufschauen zählt. Auch wenn du nichts geschafft hast.\n\nDanach: Liegen lassen für heute. Etwas anderes machen mit gutem Gewissen.`,
         mission: `Bei der nächsten Lähmung: Timer 20 Min. Nach Ablauf — Stopp und was anderes.` },
 
-      { n: 17, tag: "Inbox", title: `Inbox auf Null.`,
+      { tag: "Inbox", title: `Inbox auf Null.`,
         body: `Wenn 47 ungelesene WhatsApps und 12 Mails in deinem Postfach liegen, passiert das: Wichtige Sachen verstecken sich zwischen Werbung. Du SIEHST, dass da was ist, denkst „kenn ich schon" — und übersiehst genau die eine wichtige Nachricht.\n\nTrick: Zwei Zustände, sonst nichts.\nNoch offen? Bleibt drin.\nFertig damit? Weg damit.\n\nZiel: Inbox = 0 oder zumindest klein.\n\nSchon 500 ungelesene Mails? Markier alle als gelesen, Schluss-Strich. Wirklich Wichtiges meldet sich nochmal.`,
         mission: `Eine Inbox heute auf Null bringen (Mail oder Chats). Schluss-Strich erlaubt.` },
 
-      { n: 18, tag: "Reflexion", title: `3 Sätze pro Tag.`,
+      { tag: "Reflexion", title: `3 Sätze pro Tag.`,
         body: `Schreib einmal am Tag drei Sätze. Klingt nach nichts.\n\nMehr nicht.\n\n➜ Was lief heute gut?\n➜ Was lief mies?\n➜ Was wäre morgen ein Mini-Schritt besser?\n\nKlingt nach esoterischem Quatsch. Ist aber das Stärkste, was es gibt — sonst machst du dieselben Fehler in Dauerschleife, ohne es zu merken.\n\nNach 2-3 Wochen siehst du Muster: „Ich krieg nichts gemacht, wenn ich nach der Schule sofort zocke." „Wenn ich morgens das Bett mache, läuft der Tag besser."\n\nNotiz-App, altes Heft, egal. Es muss nicht hübsch sein. Es muss nur passieren.`,
         mission: `Heute Abend vor dem Schlafen: 3 Sätze. In die Notizen-App. 60 Sekunden.\n\nEinen Tag vergessen? Kein Problem. Fang einfach heute Abend neu an.` },
     ];
 
-    // Inline SVG icons replacing lucide-react
-    const IconChevronLeft = () => (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="15 18 9 12 15 6" />
-      </svg>
-    );
-    const IconChevronRight = () => (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="9 18 15 12 9 6" />
-      </svg>
-    );
-    const IconShuffle = ({ size = 16 }) => (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 3 21 3 21 8" />
-        <line x1="4" y1="20" x2="21" y2="3" />
-        <polyline points="21 16 21 21 16 21" />
-        <line x1="15" y1="15" x2="21" y2="21" />
-        <line x1="4" y1="4" x2="9" y2="9" />
-      </svg>
-    );
+    // ── Icons ──────────────────────────────────────────────────────────────────
     const IconHeart = ({ filled, size = 16 }) => (
       <svg width={size} height={size} viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
@@ -151,72 +167,291 @@
         <line x1="6" y1="6" x2="18" y2="18" />
       </svg>
     );
+    const IconMenu = ({ size = 18 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        {/* line 1: small heart + bar */}
+        <path d="M4 6.5C4 5.67 4.67 5 5.5 5S7 5.67 7 6.5C7 7.5 5.5 9 5.5 9S4 7.5 4 6.5z" fill="currentColor" stroke="none"/>
+        <line x1="9" y1="6" x2="20" y2="6"/>
+        {/* line 2: tiny trophy + bar */}
+        <path d="M5.5 11v2.2a1.5 1.5 0 0 0 3 0V11H5.5z" stroke="currentColor" strokeWidth="1.3" fill="none"/>
+        <line x1="6" y1="11" x2="9" y2="11"/>
+        <line x1="7.5" y1="13.2" x2="7.5" y2="14.5"/>
+        <line x1="6.5" y1="14.5" x2="8.5" y2="14.5"/>
+        <line x1="9" y1="12" x2="20" y2="12"/>
+        {/* line 3: plain bar */}
+        <line x1="4" y1="18" x2="20" y2="18"/>
+      </svg>
+    );
+    const IconChevronRight = ({ size = 16 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    );
 
+    const TrophyEmpty = ({ size = 22 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 9H3.5a2.5 2.5 0 0 1 0-5H6" />
+        <path d="M18 9h2.5a2.5 2.5 0 0 0 0-5H18" />
+        <path d="M6 4h12v7a6 6 0 0 1-12 0V4z" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+      </svg>
+    );
+    const TrophyFilled = ({ size = 22 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 9H3.5a2.5 2.5 0 0 1 0-5H6" fill="none" stroke="currentColor" strokeWidth="1.8"/>
+        <path d="M18 9h2.5a2.5 2.5 0 0 0 0-5H18" fill="none" stroke="currentColor" strokeWidth="1.8"/>
+        <path d="M6 4h12v7a6 6 0 0 1-12 0V4z" />
+        <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" strokeWidth="1.8" fill="none"/>
+        <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" strokeWidth="1.8" fill="none"/>
+      </svg>
+    );
+    const TrophyGold = ({ size = 26 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="0.3" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 9H3.5a2.5 2.5 0 0 1 0-5H6" fill="none" stroke="currentColor" strokeWidth="1.5"/>
+        <path d="M18 9h2.5a2.5 2.5 0 0 0 0-5H18" fill="none" stroke="currentColor" strokeWidth="1.5"/>
+        <path d="M6 4h12v7a6 6 0 0 1-12 0V4z" />
+        <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+        <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+        <circle cx="9" cy="8" r="1" fill="rgba(255,255,255,0.4)" stroke="none"/>
+      </svg>
+    );
+
+    // ── Pling (Web Audio API, no file needed) ─────────────────────────────────
+    function playPling(isMilestone) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = isMilestone ? [523, 659, 784, 1047] : [880, 1047];
+        notes.forEach((freq, i) => {
+          const osc  = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.35);
+          osc.start(ctx.currentTime + i * 0.1);
+          osc.stop(ctx.currentTime + i * 0.1 + 0.35);
+        });
+      } catch {}
+    }
+
+    // ── Stardust particles ────────────────────────────────────────────────────
+    function Stardust({ trigger }) {
+      const [particles, setParticles] = useState([]);
+      const prevTrigger = useRef(0);
+
+      useEffect(() => {
+        if (trigger === prevTrigger.current) return;
+        prevTrigger.current = trigger;
+        const colors = ["#a3e635", "#facc15", "#fb923c", "#f0abfc", "#67e8f9", "#fff"];
+        const newParticles = Array.from({ length: 10 }, (_, i) => {
+          const angle = Math.random() * Math.PI * 2;
+          const dist  = 28 + Math.random() * 28;
+          return {
+            id: trigger * 100 + i,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            x: Math.round(Math.cos(angle) * dist),
+            y: Math.round(Math.sin(angle) * dist),
+            size: 3 + Math.random() * 4,
+            delay: Math.random() * 0.08,
+          };
+        });
+        setParticles(newParticles);
+        const t = setTimeout(() => setParticles([]), 700);
+        return () => clearTimeout(t);
+      }, [trigger]);
+
+      return (
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          {particles.map(p => (
+            <span
+              key={p.id}
+              style={{
+                position: "absolute",
+                width: p.size,
+                height: p.size,
+                borderRadius: "50%",
+                background: p.color,
+                animation: `starPop 0.6s ${p.delay}s cubic-bezier(0.22,1,0.36,1) both`,
+                "--x0": "0px",
+                "--y0": "0px",
+                "--x1": `${p.x}px`,
+                "--y1": `${p.y}px`,
+              }}
+            />
+          ))}
+        </span>
+      );
+    }
+
+    // ── Trophy helper ──────────────────────────────────────────────────────────
+    function TrophyButton({ count, onIncrement }) {
+      const [popKey, setPopKey] = useState(0);
+      const [dustKey, setDustKey] = useState(0);
+
+      const handleClick = () => {
+        const isMilestone = count >= 30 || count + 1 === 7 || count + 1 === 30;
+        playPling(isMilestone);
+        setPopKey(k => k + 1);
+        setDustKey(k => k + 1);
+        if (count < 30) onIncrement();
+      };
+
+      const isDone = count >= 30;
+      const isMid  = count >= 7;
+
+      return (
+        <button
+          onClick={handleClick}
+          className={`relative flex items-center gap-1.5 rounded-xl px-2 py-1.5 transition-all active:scale-95 ${
+            isDone ? "text-amber-400" : isMid ? "text-lime-400" : "text-zinc-600 hover:text-zinc-400"
+          }`}
+          aria-label={isDone ? "Gecheckt!" : `Heute nützlich — ${count} mal`}
+          title={isDone ? "Gecheckt! ✨" : count === 0 ? "War das heute nützlich?" : `${count} × nützlich`}
+        >
+          <Stardust trigger={dustKey} />
+          <span key={popKey} className={popKey > 0 ? "trophy-pop inline-block" : "inline-block"}>
+            {isDone ? <TrophyGold size={26} /> : isMid ? <TrophyFilled size={22} /> : <TrophyEmpty size={22} />}
+          </span>
+          {!isDone && count > 0 && (
+            <span className="text-xs font-bold tabular-nums leading-none">{count}</span>
+          )}
+          {isDone && (
+            <span className="text-xs font-bold leading-none">✨</span>
+          )}
+        </button>
+      );
+    }
+
+    // ── Main App ───────────────────────────────────────────────────────────────
     function ADHSDeck() {
       const [index, setIndex] = useState(0);
-      const [favorites, setFavorites] = useState(() => {
-        try {
-          const saved = localStorage.getItem("adhs-favorites");
-          return saved ? new Set(JSON.parse(saved)) : new Set();
-        } catch { return new Set(); }
+      const [view, setView] = useState("deck"); // "deck" | "favorites" | "info"
+
+      // Onboarding: show tooltips on second card, hide after next swipe
+      const [firstSwipeDone, setFirstSwipeDone] = useState(false);
+      const [seen, setSeen] = useState(() => {
+        try { return !!localStorage.getItem("adhs-seen"); } catch { return false; }
       });
-      const [animKey, setAnimKey] = useState(0);
-      const [direction, setDirection] = useState(1);
-      const [showInfo, setShowInfo] = useState(false);
-      const touchStartX = useRef(null);
+      const [trophySeen, setTrophySeen] = useState(() => {
+        try { return !!localStorage.getItem("adhs-trophy-seen"); } catch { return false; }
+      });
+
+      // Animation state
+      const [cardAnim, setCardAnim] = useState("anim-intro");
+      const [isAnimating, setIsAnimating] = useState(false);
+
+      // Persistent state
+      const [favorites, setFavorites] = useState(() => {
+        try { const s = localStorage.getItem("adhs-favorites"); return s ? new Set(JSON.parse(s)) : new Set(); }
+        catch { return new Set(); }
+      });
+      const [trophies, setTrophies] = useState(() => {
+        try { const s = localStorage.getItem("adhs-trophies"); return s ? JSON.parse(s) : {}; }
+        catch { return {}; }
+      });
 
       useEffect(() => {
         try { localStorage.setItem("adhs-favorites", JSON.stringify([...favorites])); } catch {}
       }, [favorites]);
+      useEffect(() => {
+        try { localStorage.setItem("adhs-trophies", JSON.stringify(trophies)); } catch {}
+      }, [trophies]);
 
-      const goNext = () => {
-        setDirection(1);
-        setIndex((i) => (i + 1) % cards.length);
-        setAnimKey((k) => k + 1);
+      const touchStartX = useRef(null);
+
+      // Swipe to random card with random animation pair
+      const lastAnimPair = useRef(-1);
+      const goRandom = useCallback((swipeDir) => {
+        if (isAnimating) return;
+        // First swipe from intro: show tooltips on next card
+        // Second swipe: hide tooltips permanently
+        if (!seen) {
+          if (firstSwipeDone) {
+            setSeen(true);
+            try { localStorage.setItem("adhs-seen", "1"); } catch {}
+          } else {
+            setFirstSwipeDone(true);
+          }
+        }
+        setIsAnimating(true);
+        let pair = Math.floor(Math.random() * 6);
+        while (pair === lastAnimPair.current) pair = Math.floor(Math.random() * 6);
+        lastAnimPair.current = pair;
+        setCardAnim(`anim-out-${pair}`);
+        setTimeout(() => {
+          // Never pick the intro card (index 0) after the first swipe
+          const pool = cards.slice(1);
+          let n = 1 + Math.floor(Math.random() * pool.length);
+          while (n === index && pool.length > 1) n = 1 + Math.floor(Math.random() * pool.length);
+          setIndex(n);
+          setCardAnim(`anim-in-${pair}`);
+          setTimeout(() => setIsAnimating(false), 400);
+        }, 280);
+      }, [index, isAnimating, seen, firstSwipeDone]);
+
+      const goTo = useCallback((i) => {
+        if (isAnimating) return;
+        setIsAnimating(true);
+        setView("deck");
+        setCardAnim("anim-out-5");
+        setTimeout(() => {
+          setIndex(i);
+          setCardAnim("anim-in-5");
+          setTimeout(() => setIsAnimating(false), 400);
+        }, 280);
+      }, [isAnimating]);
+
+      const onTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
+      const onTouchEnd = (e) => {
+        if (touchStartX.current === null) return;
+        const diff = e.changedTouches[0].clientX - touchStartX.current;
+        if (Math.abs(diff) > 60) goRandom(diff > 0 ? -1 : 1);
+        touchStartX.current = null;
       };
-      const goPrev = () => {
-        setDirection(-1);
-        setIndex((i) => (i - 1 + cards.length) % cards.length);
-        setAnimKey((k) => k + 1);
-      };
-      const shuffle = () => {
-        let n = Math.floor(Math.random() * cards.length);
-        while (n === index && cards.length > 1) n = Math.floor(Math.random() * cards.length);
-        setDirection(1);
-        setIndex(n);
-        setAnimKey((k) => k + 1);
-      };
-      const toggleFav = () => {
-        setFavorites((f) => {
+
+      useEffect(() => {
+        const onKey = (e) => {
+          if (view !== "deck") return;
+          if (e.key === "ArrowLeft")  goRandom(-1);
+          if (e.key === "ArrowRight") goRandom(1);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [goRandom, view]);
+
+      const toggleFav = (i) => {
+        setFavorites(f => {
           const next = new Set(f);
-          if (next.has(index)) next.delete(index);
-          else next.add(index);
+          if (next.has(i)) next.delete(i);
+          else next.add(i);
           return next;
         });
       };
 
-      const onTouchStart = (e) => {
-        touchStartX.current = e.touches[0].clientX;
-      };
-      const onTouchEnd = (e) => {
-        if (touchStartX.current === null) return;
-        const diff = e.changedTouches[0].clientX - touchStartX.current;
-        if (Math.abs(diff) > 60) {
-          if (diff > 0) goPrev();
-          else goNext();
-        }
-        touchStartX.current = null;
+      const incrementTrophy = (i) => {
+        setTrophies(t => ({ ...t, [i]: Math.min(30, (t[i] || 0) + 1) }));
       };
 
       const card = cards[index];
       const isFav = favorites.has(index);
-      const animClass = direction === 1 ? "slide-in-down" : "slide-in-up";
+      const isIntro = index === 0;
+      const favList = [...favorites].sort((a, b) => a - b);
+
+      // Mark trophy tooltip seen the first time trophy is visible
+      useEffect(() => {
+        if (!trophySeen && isFav && !isIntro) {
+          setTrophySeen(true);
+          try { localStorage.setItem("adhs-trophy-seen", "1"); } catch {}
+        }
+      }, [isFav, isIntro, trophySeen]);
 
       return (
-        <div
-          className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col relative overflow-hidden"
-          style={{ fontFamily: '"Manrope", system-ui, sans-serif' }}
-        >
+        <div className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col relative overflow-hidden"
+          style={{ fontFamily: '"Manrope", system-ui, sans-serif' }}>
+
           {/* Background blurs */}
           <div className="pointer-events-none absolute inset-0 opacity-30">
             <div className="absolute top-0 left-1/4 w-96 h-96 bg-lime-500 rounded-full blur-[120px]" />
@@ -225,179 +460,221 @@
 
           {/* Header */}
           <header className="relative z-10 px-5 pt-5 pb-2 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-lime-400 animate-pulse" />
-              <span
-                className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold"
-                style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}
-              >
-                ADHS · Hacks
+            {/* Logo = Info toggle on deck, back button on other views */}
+            <button
+              onClick={() => setView(v => v === "deck" ? "info" : "deck")}
+              className="flex items-center gap-2 group"
+              aria-label={view === "deck" ? "Info" : "Zurück"}
+            >
+              <div className={`w-2 h-2 rounded-full transition-colors ${view === "info" ? "bg-lime-400" : "bg-lime-400 animate-pulse"}`} />
+              <span className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold group-hover:text-zinc-200 transition-colors"
+                style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}>
+                {view === "info" ? "← Zurück" : view === "favorites" ? "← Zurück" : "ADHS · Hacks ↗"}
               </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowInfo(true)}
-                className="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:border-lime-400/50 transition-colors"
-                aria-label="Info"
-              >
-                <IconInfo size={16} />
-              </button>
-              <button
-                onClick={shuffle}
-                className="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:border-lime-400/50 hover:text-lime-400 transition-colors text-zinc-400"
-                aria-label="Zufällige Karte"
-              >
-                <IconShuffle size={16} />
-              </button>
-            </div>
+            </button>
+            {/* Burger → favorites */}
+            <button
+              onClick={() => setView(v => v === "favorites" ? "deck" : "favorites")}
+              className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${
+                view === "favorites"
+                  ? "bg-lime-400/15 border-lime-400/60 text-lime-400"
+                  : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-lime-400/50 hover:text-lime-400"
+              }`}
+              aria-label="Favoriten"
+            >
+              <IconMenu size={18} />
+            </button>
           </header>
 
-          {/* Progress dots */}
-          <div className="relative z-10 px-5 py-3 flex gap-1 flex-wrap">
-            {cards.map((c, i) => (
-              <button
-                key={c.n}
-                onClick={() => {
-                  setDirection(i > index ? 1 : -1);
-                  setIndex(i);
-                  setAnimKey((k) => k + 1);
-                }}
-                className={`h-1 rounded-full transition-all ${
-                  i === index
-                    ? "w-8 bg-lime-400"
-                    : favorites.has(i)
-                    ? "w-3 bg-lime-400/40"
-                    : "w-3 bg-zinc-700 hover:bg-zinc-600"
-                }`}
-                aria-label={`Karte ${i + 1}`}
-              />
-            ))}
-          </div>
-
-          {/* Card */}
-          <main
-            className="relative z-10 flex-1 px-5 pb-4 flex"
-            onTouchStart={onTouchStart}
-            onTouchEnd={onTouchEnd}
-          >
-            <div
-              key={animKey}
-              className={`w-full bg-zinc-900/80 backdrop-blur-xl border border-zinc-800 rounded-3xl p-6 flex flex-col shadow-2xl ${animClass}`}
+          {/* ── DECK VIEW ── */}
+          {view === "deck" && (
+            <main
+              className="relative z-10 flex-1 px-5 pb-6 pt-2 flex"
+              style={{ pointerEvents: isAnimating ? "none" : "auto" }}
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
             >
-              <div className="flex items-start justify-between mb-5">
-                <div className="flex items-center gap-3">
-                  <div
-                    className="text-5xl font-black text-lime-400 leading-none"
-                    style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}
-                  >
-                    {String(card.n).padStart(2, "0")}
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
-                      {card.tag}
-                    </span>
-                    <span className="text-xs text-zinc-600 font-medium">
-                      {card.n} / {cards.length}
-                    </span>
-                  </div>
+              <div className={`w-full bg-zinc-900/80 backdrop-blur-xl border border-zinc-800 rounded-3xl p-6 flex flex-col shadow-2xl ${cardAnim}`}>
+
+                {/* Title row */}
+                <div className="flex items-start gap-2 mb-5">
+                  <h1 className="flex-1 text-3xl font-extrabold leading-[1.05] tracking-tight text-white"
+                    style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}>
+                    {card.title}
+                  </h1>
+                  {/* No heart/trophy on intro card */}
+                  {!isIntro && (
+                    <div className="flex items-center gap-1 flex-shrink-0 pt-1 relative">
+                      {/* Trophy tooltip — first time trophy appears */}
+                      {isFav && !trophySeen && (
+                        <div className="absolute bottom-full right-8 mb-2 z-20 pointer-events-none w-44">
+                          <div className="bg-zinc-800 border border-zinc-700 rounded-2xl px-3 py-2 text-xs text-white leading-snug shadow-xl">
+                            Hat's heute geholfen? Pokal abholen! 🏆
+                          </div>
+                          <div className="w-2 h-2 bg-zinc-800 border-r border-b border-zinc-700 rotate-45 ml-6 -mt-1" />
+                        </div>
+                      )}
+                      {isFav && (
+                        <TrophyButton count={trophies[index] || 0} onIncrement={() => incrementTrophy(index)} />
+                      )}
+                      {/* Heart tooltip — first visit */}
+                      <div className="relative">
+                        {firstSwipeDone && !seen && (
+                          <div className="absolute bottom-full right-0 mb-2 z-20 pointer-events-none w-36">
+                            <div className="bg-zinc-800 border border-zinc-700 rounded-2xl px-3 py-2 text-xs text-white leading-snug shadow-xl">
+                              Gefällt dir? ❤️
+                            </div>
+                            <div className="w-2 h-2 bg-zinc-800 border-r border-b border-zinc-700 rotate-45 ml-auto mr-3 -mt-1" />
+                          </div>
+                        )}
+                        <button
+                          onClick={() => toggleFav(index)}
+                          className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                            isFav ? "bg-lime-400/10 text-lime-400" : "bg-zinc-800/50 text-zinc-500 hover:text-zinc-300"
+                          }`}
+                          aria-label="Favorit markieren"
+                        >
+                          <IconHeart filled={isFav} size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <button
-                  onClick={toggleFav}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                    isFav
-                      ? "bg-lime-400/10 text-lime-400"
-                      : "bg-zinc-800/50 text-zinc-500 hover:text-zinc-300"
-                  }`}
-                  aria-label="Favorit markieren"
-                >
-                  <IconHeart filled={isFav} size={16} />
-                </button>
-              </div>
 
-              <h1
-                className="text-3xl font-extrabold leading-[1.05] tracking-tight mb-5 text-white"
-                style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}
-              >
-                {card.title}
-              </h1>
-
-              <div className="flex-1 space-y-3 text-zinc-300 text-[15px] leading-relaxed">
-                {card.body.split("\n\n").map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-
-              <div className="mt-6 border-t border-zinc-800 pt-5">
-                <div className="text-[10px] uppercase tracking-[0.2em] text-lime-400 font-bold mb-2">
-                  Mini-Mission
+                <div className="flex-1 space-y-3 text-zinc-300 text-[15px] leading-relaxed">
+                  {card.body.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
                 </div>
-                <p
-                  className="text-base font-semibold text-white leading-snug"
-                  style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}
-                >
-                  {card.mission}
+
+                {/* Mission — different style for intro card */}
+                {isIntro ? (
+                  <p className="mt-6 text-sm italic text-zinc-500 leading-relaxed border-t border-zinc-800/60 pt-4">
+                    {card.mission}
+                  </p>
+                ) : (
+                  <div className="mt-6 border-t border-zinc-800 pt-5 relative">
+                    {/* Mission tooltip — first visit */}
+                    {firstSwipeDone && !seen && (
+                      <div className="absolute -top-10 left-0 z-20 pointer-events-none">
+                        <div className="bg-zinc-800 border border-zinc-700 rounded-2xl px-3 py-2 text-xs text-white leading-snug shadow-xl inline-block">
+                          Probier's heute aus! 👉
+                        </div>
+                        <div className="w-2 h-2 bg-zinc-800 border-r border-b border-zinc-700 rotate-45 ml-4 -mt-1" />
+                      </div>
+                    )}
+                    <div className="text-[10px] uppercase tracking-[0.2em] text-lime-400 font-bold mb-2">Mini-Mission</div>
+                    <p className="text-base font-semibold text-white leading-snug"
+                      style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}>
+                      {card.mission}
+                    </p>
+                  </div>
+                )}
+
+                {/* Swipe hint on intro card */}
+                {isIntro && (
+                  <p className="text-center text-[11px] text-zinc-600 mt-5 tracking-wide">
+                    ← wischen für eine neue Karte →
+                  </p>
+                )}
+              </div>
+            </main>
+          )}
+
+          {/* ── FAVORITES VIEW ── */}
+          {view === "favorites" && (
+            <main className="relative z-10 flex-1 px-5 pb-6 pt-2 overflow-y-auto anim-fadein">
+              {favList.length === 0 ? (
+                <div className="flex flex-col items-center justify-center h-full gap-3 text-zinc-500">
+                  <IconHeart size={32} />
+                  <p className="text-sm text-center">Herz eine Karte auf der Hauptseite,<br/>um sie hier zu speichern.</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-semibold mb-4">
+                    Deine Favoriten
+                  </p>
+                  {favList.map(i => {
+                    const c = cards[i];
+                    const count = trophies[i] || 0;
+                    return (
+                      <div key={i}
+                        className="bg-zinc-900/80 border border-zinc-800 rounded-2xl px-4 py-3 flex items-center gap-3">
+                        {/* Card info — tappable to navigate */}
+                        <button
+                          className="flex-1 text-left"
+                          onClick={() => { setView("deck"); goTo(i); }}
+                        >
+                          <span className="text-[10px] uppercase tracking-[0.15em] text-zinc-500 font-bold block">
+                            {c.tag}
+                          </span>
+                          <span className="text-sm font-semibold text-white leading-snug"
+                            style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}>
+                            {c.title}
+                          </span>
+                        </button>
+
+                        {/* Trophy */}
+                        <TrophyButton count={count} onIncrement={() => incrementTrophy(i)} />
+
+                        {/* Remove from favorites */}
+                        <button
+                          onClick={() => toggleFav(i)}
+                          className="w-7 h-7 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-300 transition-colors flex-shrink-0"
+                          aria-label="Aus Favoriten entfernen"
+                        >
+                          <IconX size={12} />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </main>
+          )}
+
+          {/* ── INFO VIEW ── */}
+          {view === "info" && (
+            <main className="relative z-10 flex-1 px-5 pb-6 pt-2 overflow-y-auto anim-fadein">
+              <div className="space-y-3 text-sm text-zinc-300 leading-relaxed mb-4">
+                <p>18 kurze Hacks für den Alltag mit ADHS. Jede Karte unter 2 Minuten lesbar.</p>
+                <p>Wisch links oder rechts für eine zufällige Karte. Herz drücken um Karten zu merken. Im Menü rechts oben findest du deine Favoriten.</p>
+                <p className="text-zinc-500 text-xs">
+                  Frei nach <a href="https://borretti.me/article/notes-on-managing-adhd" target="_blank" rel="noreferrer"
+                    className="text-zinc-400 underline hover:text-zinc-200">„Notes on Managing ADHD"</a> von Fernando Borretti.
+                  Übersetzt und für 14-Jährige aufbereitet.
                 </p>
               </div>
-            </div>
-          </main>
-
-          {/* Footer */}
-          <footer className="relative z-10 px-5 pb-6 pt-2 flex items-center justify-between gap-4">
-            <button
-              onClick={goPrev}
-              className="flex-1 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center gap-2 hover:border-zinc-700 active:scale-[0.98] transition-all"
-            >
-              <IconChevronLeft />
-              <span className="text-sm font-semibold">Zurück</span>
-            </button>
-            <button
-              onClick={goNext}
-              className="flex-1 h-14 rounded-2xl bg-lime-400 text-zinc-950 flex items-center justify-center gap-2 hover:bg-lime-300 active:scale-[0.98] transition-all font-bold"
-            >
-              <span className="text-sm">Nächste</span>
-              <IconChevronRight />
-            </button>
-          </footer>
-
-          {/* Info Modal */}
-          {showInfo && (
-            <div
-              className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
-              onClick={() => setShowInfo(false)}
-            >
-              <div
-                className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 max-w-md w-full"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <h2
-                    className="text-xl font-bold"
-                    style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}
-                  >
-                    Über dieses Deck
-                  </h2>
-                  <button
-                    onClick={() => setShowInfo(false)}
-                    className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center"
-                    aria-label="Schließen"
-                  >
-                    <IconX size={16} />
-                  </button>
-                </div>
-                <div className="space-y-3 text-sm text-zinc-300 leading-relaxed">
-                  <p>
-                    18 kurze Hacks für den Alltag mit ADHS. Jede Karte unter 2 Minuten lesbar.
-                  </p>
-                  <p>
-                    Wisch oder klick dich durch. Klick aufs Herz, um Karten zu markieren, die für dich gut passen. Mit dem Würfel-Button bekommst du eine zufällige.
-                  </p>
-                  <p className="text-zinc-500 text-xs pt-2 border-t border-zinc-800">
-                    Frei nach <a href="https://borretti.me/article/notes-on-managing-adhd" target="_blank" rel="noreferrer" className="text-zinc-400 underline hover:text-zinc-200">„Notes on Managing ADHD"</a> von Fernando Borretti.
-                    Übersetzt und für 14-Jährige aufbereitet.
-                  </p>
-                </div>
+              <div className="border-t border-zinc-800 pt-4">
+                {[
+                  { label: "Einstieg", indices: [0] },
+                  { label: "Gedächtnis & Organisation", indices: [1, 6, 12, 16] },
+                  { label: "Energie & Timing", indices: [2, 7] },
+                  { label: "Aufschieben", indices: [3, 4, 5] },
+                  { label: "Umfeld & Ablenkung", indices: [8, 9] },
+                  { label: "Tricks & Kniffe", indices: [10, 11] },
+                  { label: "Projekte & Rückschläge", indices: [13, 14, 15] },
+                  { label: "Reflexion", indices: [17] },
+                ].map(group => (
+                  <div key={group.label} className="mb-4">
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500 font-semibold mb-1 px-3">
+                      {group.label}
+                    </p>
+                    {group.indices.map(i => (
+                      <button
+                        key={i}
+                        onClick={() => goTo(i)}
+                        className="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800 transition-colors group"
+                      >
+                        <span className="text-sm text-zinc-300 group-hover:text-white transition-colors flex-1"
+                          style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}>
+                          {cards[i].title}
+                        </span>
+                        <IconChevronRight size={14} />
+                      </button>
+                    ))}
+                  </div>
+                ))}
               </div>
-            </div>
+            </main>
           )}
         </div>
       );
